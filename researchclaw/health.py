@@ -738,7 +738,17 @@ def run_doctor(config_path: str | Path) -> DoctorReport:
     except (FileNotFoundError, OSError, ValueError, yaml.YAMLError) as exc:
         logger.debug("Could not fully load config for doctor checks: %s", exc)
 
-    if provider == "acp":
+    if provider == "chatgpt":
+        try:
+            from researchclaw.llm.chatgpt_auth import list_models
+            available = {slug for _, slug in list_models()}
+            if model not in available:
+                raise ValueError(f"Unavailable ChatGPT model: {model}")
+            checks.append(CheckResult(name="chatgpt", status="pass", detail=model))
+        except Exception as exc:
+            checks.append(CheckResult(name="chatgpt", status="fail", detail=str(exc),
+                                      fix="Run python -m researchclaw.chatgpt models"))
+    elif provider == "acp":
         checks.append(check_acp_agent(acp_agent_command))
     else:
         checks.append(check_llm_connectivity(base_url, api_key))

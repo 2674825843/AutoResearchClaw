@@ -1113,9 +1113,9 @@ def validate_config(
     llm_provider = _get_by_path(data, "llm.provider")
     for key in REQUIRED_FIELDS:
         # ACP and Ollama don't need api_key_env (local/keyless providers)
-        if llm_provider in ("acp", "ollama") and key == "llm.api_key_env":
+        if llm_provider in ("acp", "ollama", "chatgpt") and key == "llm.api_key_env":
             continue
-        if llm_provider == "acp" and key == "llm.base_url":
+        if llm_provider in ("acp", "chatgpt") and key == "llm.base_url":
             continue
         value = _get_by_path(data, key)
         if _is_blank(value):

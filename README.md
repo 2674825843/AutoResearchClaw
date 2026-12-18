@@ -1,3 +1,5 @@
+**[ChatGPT plan login / OAuth](docs/CHATGPT_CN.md)**
+
 <p align="center">
   <img src="image/logo.png" width="700" alt="AutoResearchClaw Logo">
 </p>

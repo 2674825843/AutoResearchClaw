@@ -124,6 +124,12 @@ class LLMClient:
         from researchclaw.llm import PROVIDER_PRESETS
 
         provider = getattr(rc_config.llm, "provider", "openai")
+        if provider == "chatgpt":
+            from .chatgpt_client import ChatGPTClient
+            return ChatGPTClient(LLMConfig(
+                base_url="https://api.openai.com/v1", api_key="", wire_api="responses",
+                primary_model=rc_config.llm.primary_model, fallback_models=[],
+            ))
         preset = PROVIDER_PRESETS.get(provider, {})
         preset_base_url = preset.get("base_url")
 
